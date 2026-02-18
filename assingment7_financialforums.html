@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Financial Fenoms</title>
+    <link rel="stylesheet" href="assignment7_css_stylesheet.css">
+</head>
+<body>
+
+<h1>Roth IRA Estimator</h1>
+
+<label>Income (must be less than $140,000):</label><br>
+<input type="text" id="txtIncome"><br><br>
+
+<label>Amount to invest (%) (must be less than 4.2%):</label><br>
+<input type="text" id="txtPercent"><br><br>
+
+<button onclick="calculateIRA()">Calculate my Contribution</button>
+
+<div id="output" class="outputBox"></div>
+
+<script>
+function calculateIRA() {
+
+    var income = Number(document.getElementById("txtIncome").value);
+    var percent = Number(document.getElementById("txtPercent").value);
+
+    if (income > 140000) {
+        document.getElementById("output").innerHTML =
+        "Your income exceeds the maximum allowed, and therefore, you are not eligible for the Roth IRA.";
+    }
+    else {
+        var contribution = income * (percent / 100);
+        contribution = contribution.toFixed(0);
+
+        document.getElementById("output").innerHTML =
+        "For an income of $" + income +
+        " and an investment percentage of " + percent +
+        "%, you would invest $" + contribution + ".<p>Good luck!</p>";
+    }
+}
+
+/*
+Padding adds the space inside an element between the content and the border.
+Margin adds space outside the element, and it is creating distance from other elements.
+*/
+</script>
+
+<!-- 
+Padding: The space inside an element is between content and border.
+Margin: The space outside the element is separating it from others.
+
+Policy summary: Students may only use JavaScript code that has been covered in class or that they fully understand and can explain.
+-->
+
+</body>
+</html>
